@@ -3,7 +3,8 @@
 Marketing site for [**ouracli**](https://github.com/ouracli/oura), an agent-first
 CLI and MCP server for the Oura Ring API v2.
 
-A single static page (`public/index.html`) served by a Cloudflare Worker named
+A static page (`public/index.html`) with hand-written CSS and JavaScript, no
+build step and no client-side dependencies, served by a Cloudflare Worker named
 `ourcli`. A thin Worker (`src/index.js`) runs in front of the
 [static assets](https://developers.cloudflare.com/workers/static-assets/) via
 `run_worker_first` and serves them through the `ASSETS` binding. It lets
@@ -27,6 +28,14 @@ Manually:
 npm run deploy   # wrangler deploy
 ```
 
+### Preview URLs
+
+Every push to a branch other than `main` uploads a version without deploying it.
+`"preview_urls": true` in `wrangler.jsonc` gives that version a `workers.dev`
+URL, which Cloudflare posts on the pull request. The same setting has to be on
+for the Worker itself (Settings → Domains & Routes → Version URLs); deploys from
+`main` keep it on.
+
 ### Continuous deployment
 
 This repo is designed to auto-deploy via Cloudflare's native Git integration
@@ -40,6 +49,12 @@ stored in the repo.
 public/
   index.html     # the site (+ DataFast tracking, JSON-LD, llms link tags)
   404.html       # not-found page
+  site.css       # all styles
+  site.js        # terminal demos, tabs, copy buttons, scroll effects
+  ring.js        # the WebGL2 ring and its JSON-glyph particles
+  demo.json      # recorded `oura <type> --sandbox --pretty` output
+  fonts/         # self-hosted Funnel Display, Funnel Sans, Martian Mono (OFL)
+  ring-still.webp, og.jpg  # fallback when WebGL is missing; social card
   llms.txt       # AI discovery: markdown index of the site (llmstxt.org)
   llms-full.txt  # AI discovery: full plain-text content for LLMs
   robots.txt     # welcomes AI crawlers + Content-Signal usage grants
@@ -50,6 +65,18 @@ src/
   index.js       # thin Worker: bot tracking, Markdown negotiation, Link headers
 wrangler.jsonc   # Worker config (name: ourcli, main + assets binding)
 ```
+
+## Demo data
+
+Every drawing in the command tour is computed from the JSON shown next to it.
+`public/demo.json` holds `{ "recorded": date, "output": { type: text } }`, where
+each text is the verbatim stdout of `oura <type> --sandbox --pretty`. Only ever
+record with `--sandbox`; real health data does not belong here. If you record it
+again, update the date shown in the tour's terminal and the static `oura sleep`
+output in `index.html`.
+
+The page needs neither JavaScript nor WebGL to be read, and
+`prefers-reduced-motion` gets still drawings instead of loops.
 
 ## AI / agent discoverability
 

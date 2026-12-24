@@ -16,7 +16,7 @@ ouracli (the binary is named `oura`) is an unofficial, independent, open-source 
 - [Add to Codex](https://ouracli.com/llms-full.txt): Run `codex mcp add oura -- oura mcp serve`, or add an `[mcp_servers.oura]` block to `~/.codex/config.toml`.
 - [Try with zero credentials](https://ouracli.com/llms-full.txt): Append `--sandbox` to any command or MCP server to use fake data with no account.
 
-- [API coverage audit](https://github.com/ouracli/oura/blob/main/docs/API-COVERAGE.md): OpenAPI 1.41 route coverage and live-test limits.
+- [API coverage audit](https://github.com/ouracli/oura/blob/main/docs/API-COVERAGE.md): OpenAPI 1.44 route coverage and live-test limits.
 
 ## Optional
 
