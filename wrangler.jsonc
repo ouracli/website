@@ -14,6 +14,10 @@
     "binding": "ASSETS",
     "run_worker_first": true
   },
+  // Give every uploaded version (each branch build) its own workers.dev URL.
+  // Production stays on the custom domains below; workers.dev itself is off.
+  "workers_dev": false,
+  "preview_urls": true,
   "routes": [
     { "pattern": "ouracli.com", "custom_domain": true },
     { "pattern": "www.ouracli.com", "custom_domain": true }

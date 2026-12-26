@@ -85,7 +85,7 @@ Oura retired Personal Access Tokens in December 2025, so OAuth is the way in. Cr
 
 ## API coverage
 
-Audited 2026-10-08 against OpenAPI 1.41 (https://cloud.ouraring.com/v2/static/json/openapi-1.41.json): the CLI covers all 19 data types and 16 individual-document routes; MCP exposes the 19 data types. Webhook subscription management is not implemented. All 18 sandbox collections passed live probes; sandbox document lookups returned upstream errors for sandbox-generated IDs. The full audit and verification limits are at https://github.com/ouracli/oura/blob/main/docs/API-COVERAGE.md.
+Audited 2026-12-24 against OpenAPI 1.44 (https://cloud.ouraring.com/v2/static/json/openapi-1.44.json): the CLI covers all 19 data types and 16 individual-document routes; MCP exposes the 19 data types. Webhook subscription management is not implemented. All 18 sandbox collections passed live probes; sandbox document lookups returned upstream errors for sandbox-generated IDs. The full audit and verification limits are at https://github.com/ouracli/oura/blob/main/docs/API-COVERAGE.md.
 
 ## Commands
 
@@ -99,7 +99,7 @@ Every data command defaults to the last 7 days and shares the same flags: `--sta
 - `oura stress`: Daily high-stress and recovery time totals with a day-summary label. Oura endpoint: daily_stress.
 - `oura resilience`: Long-term resilience level with contributors (sleep recovery, daytime recovery, stress). Oura endpoint: daily_resilience.
 - `oura spo2`: Daily average blood-oxygen percentage during sleep and breathing-disturbance index. Oura endpoint: daily_spo2.
-- `oura cardio-age`: Estimated vascular age and pulse-wave velocity. Oura endpoint: daily_cardiovascular_age.
+- `oura cardio-age`: Estimated vascular age and pulse-wave velocity, with a `version` field (v1 or v2). Oura endpoint: daily_cardiovascular_age.
 - `oura vo2max`: Estimated VO2 max (cardiorespiratory fitness). Oura endpoint: vO2_max.
 - `oura heartrate`: Time-series heart-rate samples tagged by source, over a datetime range. Oura endpoint: heartrate.
 - `oura battery`: Time-series ring battery level over a datetime range. Oura endpoint: ring_battery_level.

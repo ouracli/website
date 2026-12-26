@@ -1,27 +1,51 @@
-<title>Not found · ouracli</title>
+<!doctype html>
+<html lang="en">
+<head>
 <meta charset="utf-8">
+<title>Not found · ouracli</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f7f5f1">
-<meta name="theme-color" content="#14120f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0f0c0a">
+<meta name="theme-color" content="#0f0c0a" media="(prefers-color-scheme: dark)">
+<meta name="robots" content="noindex">
 <script defer data-website-id="dfid_VCTF31bztQV1azbjpfz8s" data-domain="ouracli.com" src="https://datafa.st/js/script.js"></script>
+<link rel="stylesheet" href="/site.css">
 <style>
-  html,body{height:100%;margin:0}
-  body{display:grid;place-items:center;background:#f7f5f1;color:#1f1d1a;
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;text-align:center;padding:24px}
-  .ring{width:34px;height:34px;border:8px solid #1f1d1a;border-radius:50%;margin:0 auto 24px}
-  h1{font-size:28px;letter-spacing:-0.02em;margin:0 0 8px}
-  p{color:#6b6557;margin:0 0 24px}
-  a{color:#d05f38;font-weight:600;text-decoration:none}
-  @media (prefers-color-scheme: dark) {
-    body{background:#14120f;color:#ece9e2}
-    .ring{border-color:#ece9e2}
-    p{color:#948c7c}
-    a{color:#f08a5f}
-  }
+  html, body { background: var(--n-bg); }
+  .lost { position: relative; isolation: isolate; overflow: clip; min-height: 100svh; display: grid; align-content: center; justify-items: center; gap: 20px; padding: 32px var(--gutter); text-align: center; background: radial-gradient(60% 50% at 50% 36%, #24140e, transparent), var(--n-bg); }
+  .big404 { display: flex; align-items: center; justify-content: center; font: 600 clamp(150px, 31vw, 400px)/.8 var(--display); letter-spacing: -.04em; user-select: none; }
+  .big404 .ring-anchor { flex: none; width: clamp(236px, 49vw, 640px); margin: -.2em clamp(-112px, -8.7vw, -53px) -.2em clamp(-92px, -7.4vw, -50px); display: grid; place-items: center; }
+  .big404 .o { width: 56%; aspect-ratio: 1; border-radius: 50%; border: clamp(16px, 3vw, 40px) solid var(--ember); }
+  .gl .big404 .o { display: none; }
+  .lost h1 { font-size: clamp(30px, 4vw, 46px); }
+  .lost pre { margin: 0; max-width: 100%; text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.7 var(--mono); font-stretch: 80%; background: rgb(18 14 11 / .84); border: 1px solid var(--n-line); border-radius: 14px; padding: 16px 20px; }
+  .lost pre i { font-style: normal; }
+  .lost .btn { margin-top: 6px; }
 </style>
-<div>
-  <div class="ring"></div>
-  <h1>404, nothing here</h1>
-  <p>That page doesn't exist.</p>
-  <a href="/">← Back to ouracli</a>
-</div>
+</head>
+<body>
+<main class="lost night">
+  <div class="big404" aria-hidden="true"><span>4</span><span class="ring-anchor"><span class="o"></span></span><span>4</span></div>
+  <div data-quiet>
+    <h1>404, nothing here</h1>
+  </div>
+<pre>{<i class="k">"error"</i>: {
+  <i class="k">"kind"</i>: <i class="s">"usage"</i>,
+  <i class="k">"message"</i>: <i class="s">"That page doesn't exist."</i>,
+  <i class="k">"hint"</i>: <i class="s">"go back to ouracli.com"</i>
+}}</pre>
+  <a class="btn btn-primary" href="/">Back to ouracli</a>
+</main>
+<script type="module">
+  import { createRing } from '/ring.js';
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ring = createRing({ still });
+  if (ring) {
+    document.documentElement.classList.add('gl');
+    ring.mount(document.querySelector('.lost'), document.querySelector('.ring-anchor'));
+    ring.setVisible(true);
+    const lost = { shape: 'scatter', colors: ['#ff6a55', '#f4a259'], led: '#ff4d3d', arc: 0, pose: [-0.5, 0.34, 0.05] };
+    if (still) ring.show(lost); else setTimeout(() => ring.show(lost), 900);
+  }
+</script>
+</body>
+</html>
